@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formula 1 2025 - Pilotos e Equipes</title>
+   <style>
+        /* Reset e estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'F1 Regular', 'Titillium Web', Arial, sans-serif;
+        }
+
+        @font-face {
+            font-family: 'F1 Regular';
+            src: url('./fonts/Formula1-Regular.woff2') format('woff2');
+        }
+
+        @font-face {
+            font-family: 'F1 Bold';
+            src: url('./fonts/Formula1-Bold.woff2') format('woff2');
+        }
+
+        @font-face {
+            font-family: 'F1 Wide';
+            src: url('./fonts/Formula1-Wide.woff2') format('woff2');
+        }
+
+        :root {
+            --f1-red: #e10600;
+            --dark-bg: #15151e;
+            --medium-bg: #1e1e28;
+            --light-bg: #2d2d3a;
+            --text-light: #ffffff;
+            --text-gray: #a0a0a0;
+            --card-bg: #38383f;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Header e navegação */
+        header {
+            background-color: var(--dark-bg);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--f1-red);
+            font-family: 'F1 Bold', sans-serif;
+        }
+
+        .logo span {
+            color: var(--text-light);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-family: 'F1 Regular', sans-serif;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background-color: var(--f1-red);
+        }
+
+        /* Conteúdo principal */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            font-family: 'F1 Wide', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-header p {
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+            font-family: 'F1 Regular', sans-serif;
+        }
+
+        /* CARDS CENTRALIZADOS NA PÁGINA INICIAL */
+        #home .cards-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        #home .card {
+            flex: 0 1 350px; /* Cards com largura fixa e flexível */
+            min-width: 300px;
+        }
+
+        /* Cards de pilotos e equipes - ESTILO F1 OFICIAL */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* CARROS PEQUENOS - Lista de equipes */
+        .card-img {
+            height: 180px;
+            background-color: var(--light-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-gray);
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            padding: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        /* ZOOM MAIOR NAS FOTOS DOS PILOTOS */
+        #drivers .card-img img {
+            object-fit: cover; /* Cobre toda a área para zoom */
+            object-position: top center; /* Foca no rosto do piloto */
+            transform: scale(1.1); /* Zoom inicial de 10% */
+            padding: 0; /* Remove padding para aproveitar espaço */
+        }
+
+        #drivers .card:hover .card-img img {
+            transform: scale(1.15); /* Zoom maior no hover */
+        }
+
+        .card-img::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background-color: var(--f1-red);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-family: 'F1 Bold', sans-serif;
+            color: var(--text-light);
+        }
+
+        .card p {
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+            font-family: 'F1 Regular', sans-serif;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            font-family: 'F1 Regular', sans-serif;
+        }
+
+        .card-meta span:last-child {
+            color: var(--f1-red);
+            font-weight: bold;
+        }
+
+        /* Páginas específicas */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Detalhes de piloto/equipe */
+        .details-container {
+            background-color: var(--medium-bg);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .details-header {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            align-items: flex-start;
+        }
+
+        /* CARROS GRANDES - Detalhes da equipe */
+        .details-img {
+            width: 400px;
+            height: 200px;
+            background-color: var(--light-bg);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--text-gray);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .details-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            padding: 15px;
+        }
+
+        /* ZOOM MAIOR NAS FOTOS DOS PILOTOS NOS DETALHES */
+        #driver-details .details-img {
+            width: 300px;
+            height: 300px;
+        }
+
+        #driver-details .details-img img {
+            object-fit: cover;
+            object-position: top center;
+            transform: scale(1.2);
+            padding: 0;
+        }
+
+        .details-info {
+            flex: 1;
+        }
+
+        .details-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+            font-family: 'F1 Wide', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .details-info p {
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+            font-family: 'F1 Regular', sans-serif;
+        }
+
+        .details-info strong {
+            color: var(--text-light);
+            font-family: 'F1 Bold', sans-serif;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background-color: var(--light-bg);
+            padding: 1rem;
+            border-radius: 6px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--f1-red);
+            font-family: 'F1 Bold', sans-serif;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            font-family: 'F1 Regular', sans-serif;
+            text-transform: uppercase;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-bg);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer p {
+            color: var(--text-gray);
+            font-family: 'F1 Regular', sans-serif;
+        }
+
+        /* Cores específicas das equipes */
+        .team-redbull {
+            border-top: 4px solid #3671C6;
+        }
+
+        .team-mercedes {
+            border-top: 4px solid #27F4D2;
+        }
+
+        .team-ferrari {
+            border-top: 4px solid #F91536;
+        }
+
+        .team-mclaren {
+            border-top: 4px solid #F58020;
+        }
+
+        .team-astonmartin {
+            border-top: 4px solid #229971;
+        }
+
+        .team-alpine {
+            border-top: 4px solid #2293D1;
+        }
+
+        .team-williams {
+            border-top: 4px solid #64C4FF;
+        }
+
+        .team-sauber {
+            border-top: 4px solid #52E252;
+        }
+
+        .team-haas {
+            border-top: 4px solid #B6BABD;
+        }
+
+        .team-alphatauri {
+            border-top: 4px solid #5E8FAA;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .details-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .details-img {
+                align-self: center;
+                width: 100%;
+                max-width: 400px;
+            }
+
+            #home .cards-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            #home .card {
+                flex: 0 1 auto;
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+
+            .details-img {
+                height: 150px;
+            }
+
+            #driver-details .details-img {
+                width: 250px;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>F1<span>Guia</span></h1>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-page="home">Início</a>
+                <a href="#" class="nav-link" data-page="drivers">Pilotos</a>
+                <a href="#" class="nav-link" data-page="teams">Equipes</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Página Inicial -->
+        <section id="home" class="page active">
+            <div class="section-header">
+                <h2>Bem-vindo a temporada 2025</h2>
+                <p>Descubra tudo sobre os pilotos e equipes da Fórmula 1 na temporada 2025</p>
+            </div>
+
+            <div class="cards-container">
+                <div class="card" data-page="drivers">
+                    <div class="card-img">
+                        <!-- ADICIONE AQUI UMA IMAGEM DE DESTAQUE DOS PILOTOS -->
+                        <img src="./images/2025-Drivers-Hero-Shot-crop-1740580759-2000x684.jpg" alt="Pilotos F1 2025"
+                            onerror="this.style.display='none'; this.parentNode.innerHTML='🏎️';">
+                    </div>
+                    <div class="card-content">
+                        <h3>Pilotos</h3>
+                        <p>Conheça os pilotos da temporada 2025, suas estatísticas e conquistas.</p>
+                        <div class="card-meta">
+                            <span>20 pilotos</span>
+                            <span>Ver todos →</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" data-page="teams">
+                    <div class="card-img">
+                        <!-- ADICIONE AQUI UMA IMAGEM DE DESTAQUE DAS EQUIPES -->
+                        <img src="./images/Carros-Formula-1-2025.jpg" alt="Equipes F1 2025"
+                            onerror="this.style.display='none'; this.parentNode.innerHTML='🏁';">
+                    </div>
+                    <div class="card-content">
+                        <h3>Equipes</h3>
+                        <p>Explore as equipes da F1, seus carros, história e desempenho na temporada 2025.</p>
+                        <div class="card-meta">
+                            <span>10 equipes</span>
+                            <span>Ver todas →</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Página de Pilotos -->
+        <section id="drivers" class="page">
+            <div class="section-header">
+                <h2>Pilotos da F1 2025</h2>
+                <p>Conheça os pilotos que competem na temporada 2025</p>
+            </div>
+
+            <div class="cards-container" id="drivers-container">
+                <!-- Os cards dos pilotos serão inseridos aqui via JavaScript -->
+            </div>
+
+            <div class="details-container" id="driver-details" style="display: none;">
+                <!-- Detalhes do piloto serão inseridos aqui -->
+            </div>
+        </section>
+
+        <!-- Página de Equipes -->
+        <section id="teams" class="page">
+            <div class="section-header">
+                <h2>Equipes da F1 2025</h2>
+                <p>Descubra as equipes que competem no grid da Fórmula 1 na temporada 2025</p>
+            </div>
+
+            <div class="cards-container" id="teams-container">
+                <!-- Os cards das equipes serão inseridos aqui via JavaScript -->
+            </div>
+
+            <div class="details-container" id="team-details" style="display: none;">
+                <!-- Detalhes da equipe serão inseridos aqui -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Dados fornecidos por F1 API</p>
+    </footer>
+
+    <script>
+        // Dados de exemplo atualizados para 2025
+        const driversData = [
+            {
+                id: 1,
+                name: "Max Verstappen",
+                team: "Red Bull Racing",
+                number: 1,
+                nationality: "Holandês",
+                podiums: 110,
+                wins: 65,
+                championships: 4,
+                description: "Tetracampeão mundial, dominando a F1 com sua velocidade impressionante e consistência.",
+                driverImage: "./images/pilotos/verstappen.png",
+                teamColor: "team-redbull"
+            },
+            {
+                id: 2,
+                name: "Lewis Hamilton",
+                team: "Mercedes",
+                number: 44,
+                nationality: "Britânico",
+                podiums: 205,
+                wins: 105,
+                championships: 7,
+                description: "Lenda da F1, buscando seu 8º título mundial com a Mercedes renovada.",
+                driverImage: "./images/pilotos/hamilton.png",
+                teamColor: "team-mercedes"
+            },
+            {
+                id: 3,
+                name: "Charles Leclerc",
+                team: "Ferrari",
+                number: 16,
+                nationality: "Monegasco",
+                podiums: 35,
+                wins: 7,
+                championships: 0,
+                description: "Talentoso piloto da Ferrari, determinado a levar a equipe de volta ao topo.",
+                driverImage: "./images/pilotos/leclerc.png",
+                teamColor: "team-ferrari"
+            },
+            {
+                id: 4,
+                name: "Lando Norris",
+                team: "McLaren",
+                number: 4,
+                nationality: "Britânico",
+                podiums: 20,
+                wins: 2,
+                championships: 0,
+                description: "Estrela em ascensão, mostrando talento excepcional com a McLaren competitiva.",
+                driverImage: "./images/pilotos/lando.png",
+                teamColor: "team-mclaren"
+            },
+            {
+                id: 5,
+                name: "George Russell",
+                team: "Mercedes",
+                number: 63,
+                nationality: "Britânico",
+                podiums: 15,
+                wins: 2,
+                championships: 0,
+                description: "Jovem talento da Mercedes, mostrando grande potencial para o futuro.",
+                driverImage: "./images/pilotos/russell.png",
+                teamColor: "team-mercedes"
+            },
+            {
+                id: 6,
+                name: "Carlos Sainz",
+                team: "Ferrari",
+                number: 55,
+                nationality: "Espanhol",
+                podiums: 18,
+                wins: 3,
+                championships: 0,
+                description: "Piloto consistente e estratégico, peça fundamental da equipe Williams.",
+                driverImage: "./images/pilotos/sainz.png",
+                teamColor: "team-williams"
+            },
+            {
+                id: 7,
+                name: "Fernando Alonso",
+                team: "Aston Martin",
+                number: 14,
+                nationality: "Espanhol",
+                podiums: 98,
+                wins: 32,
+                championships: 2,
+                description: "Veterano experiente, buscando mais glórias com a Aston Martin.",
+                driverImage: "./images/pilotos/alonso.png",
+                teamColor: "team-astonmartin"
+            },
+            {
+                id: 8,
+                name: "Esteban Ocon",
+                team: "Haas",
+                number: 31,
+                nationality: "Francês",
+                podiums: 10,
+                wins: 1,
+                championships: 0,
+                description: "Piloto talentoso da Haas, mostrando progresso constante na equipe americana.",
+                driverImage: "./images/pilotos/ocon.png",
+                teamColor: "team-haas"
+            },
+            {
+                id: 9,
+                name: "Yuki Tsunoda",
+                team: "Red Bull Racing",
+                number: 22,
+                nationality: "Japonês",
+                podiums: 5,
+                wins: 0,
+                championships: 0,
+                description: "Jovem piloto japonês, ganhando experiência e mostrando flashes de brilhantismo.",
+                driverImage: "./images/pilotos/tsunoda.png",
+                teamColor: "team-redbull"
+            },
+            {
+                id: 10,
+                name: "Liam Lawson",
+                team: "Visa Cash App RB",
+                number: 4,
+                nationality: "Neozelandês",
+                podiums: 2,
+                wins: 0,
+                championships: 0,
+                description: "Novo talento da equipe júnior da Red Bull, buscando se destacar na F1.",
+                driverImage: "./images/pilotos/lawson.png",
+                teamColor: "team-alphatauri"
+            },
+            {
+                id: 11,
+                name: "Oscar Piastri",
+                team: "McLaren",
+                number: 81,
+                nationality: "Australiano",
+                podiums: 0,
+                wins: 0,
+                championships: 0,
+                description: "Promessa australiana, fazendo sua estreia na F1 com a McLaren.",
+                driverImage: "./images/pilotos/oscar.png",
+                teamColor: "team-mclaren"
+            },
+            {
+                id: 12,
+                name: "Alexander Albon",
+                team: "Williams",
+                number: 23,
+                nationality: "Tailandês",
+                podiums: 8,
+                wins: 0,
+                championships: 0,
+                description: "Piloto experiente da Williams, trazendo velocidade e consistência para a equipe.",
+                driverImage: "./images/pilotos/albon.png",
+                teamColor: "team-williams"
+            },
+            {
+                id: 13,
+                name: "Nico Hülkenberg",
+                team: "Stake F1 Team Kick Sauber",
+                number: 27,
+                nationality: "Alemão",
+                podiums: 1,
+                wins: 0,
+                championships: 0,
+                description: "Veterano alemão, retornando à F1 com a equipe que em breve se tornará Audi.",
+                driverImage: "./images/pilotos/nico.png",
+                teamColor: "team-sauber"
+            },
+            {
+                id: 14,
+                name: "Pierre Gasly",
+                team: "Alpine",
+                number: 10,
+                nationality: "Francês",
+                podiums: 10,
+                wins: 1,
+                championships: 0,
+                description: "Piloto francês da Alpine, conhecido por sua velocidade e habilidade em corridas.",
+                driverImage: "./images/pilotos/gasly.png",
+                teamColor: "team-alpine"
+            },
+            {
+                id: 15,
+                name: "Lance Stroll",
+                team: "Aston Martin",
+                number: 18,
+                nationality: "Canadense",
+                podiums: 5,
+                wins: 1,
+                championships: 0,
+                description: "Piloto canadense, buscando mais sucesso com a Aston Martin na temporada 2025.",
+                driverImage: "./images/pilotos/stroll.png",
+                teamColor: "team-astonmartin"
+            },
+            {
+                id: 16,
+                name: "Oliver Bearman",
+                team: "Haas",
+                number: 5,
+                nationality: "Britânico",
+                podiums: 0,
+                wins: 0,
+                championships: 0,
+                description: "Jovem talento britânico, fazendo sua estreia na F1 com a Haas.",
+                driverImage: "./images/pilotos/bearman.png",
+                teamColor: "team-haas"
+            },
+            {
+                id: 17,
+                name: "Franco Colapinto",
+                team: "Alpine",
+                number: 21,
+                nationality: "Argentino",
+                podiums: 0,
+                wins: 0,
+                championships: 0,
+                description: "Novo piloto argentino, trazendo paixão e determinação para a Alpine.",
+                driverImage: "./images/pilotos/colapinto.png",
+                teamColor: "team-alpine"
+            },
+            {
+                id: 18,
+                name: "Gabriel Bortoleto",
+                team: "Stake F1 Team Kick Sauber",
+                number: 88,
+                nationality: "Brasileiro",
+                podiums: 0,
+                wins: 0,
+                championships: 0,
+                description: "Jovem talento brasileiro, iniciando sua carreira na F1 com a equipe suíça.",
+                driverImage: "./images/pilotos/bortoleto.png",
+                teamColor: "team-sauber"
+            },
+            {
+                id: 19,
+                name: "Yuki Tsunoda",
+                team: "Red Bull Racing",
+                number: 22,
+                nationality: "Japonês",
+                podiums: 1,
+                wins: 0,
+                championships: 0,
+                description: "Jovem piloto japonês, buscando se destacar na Red Bull Racing.",
+                driverImage: "./images/pilotos/tsunoda.png",
+                teamColor: "team-redbull"
+            },
+            {
+                id: 20,
+                name: "Isaac Hadjar",
+                team: "Visa Cash App RB",
+                number: 9,
+                nationality: "Francês",
+                podiums: 1,
+                wins: 0,
+                championships: 0,
+                description: "Novo talento francês, fazendo sua estreia na F1 com a equipe júnior da Red Bull.",
+                driverImage: "./images/pilotos/hadjar.png",
+                teamColor: "team-alphatauri"
+
+
+            }
+        ];
+
+        const teamsData = [
+            {
+                id: 1,
+                name: "Red Bull Racing",
+                teamClass: "team-redbull",
+                base: "Milton Keynes, Reino Unido",
+                teamChief: "Christian Horner",
+                chassis: "RB21",
+                powerUnit: "Honda RBPT",
+                firstEntry: 1997,
+                championships: 7,
+                wins: 115,
+                description: "Equipe dominante da era atual, continuando sua hegemonia com Verstappen.",
+                carImage: "./images/equipes/redbull.png",
+                drivers: ["Max Verstappen", "Yuki Tsunoda"]
+            },
+            {
+                id: 2,
+                name: "Mercedes-AMG Petronas",
+                teamClass: "team-mercedes",
+                base: "Brackley, Reino Unido",
+                teamChief: "Toto Wolff",
+                chassis: "W16",
+                powerUnit: "Mercedes",
+                firstEntry: 1970,
+                championships: 9,
+                wins: 125,
+                description: "Equipe lendária buscando retornar ao topo com seu novo conceito de carro.",
+                carImage: "./images/equipes/mercedes.png",
+                drivers: ["Kimi Antonelli", "George Russell"]
+            },
+            {
+                id: 3,
+                name: "Scuderia Ferrari",
+                teamClass: "team-ferrari",
+                base: "Maranello, Itália",
+                teamChief: "Frédéric Vasseur",
+                chassis: "SF-25",
+                powerUnit: "Ferrari",
+                firstEntry: 1950,
+                championships: 16,
+                wins: 245,
+                description: "Equipe mais icônica da F1, com renovada determinação para vencer.",
+                carImage: "./images/equipes/ferrari.png",
+                drivers: ["Charles Leclerc", "Lewis Hamilton"]
+            },
+            {
+                id: 4,
+                name: "McLaren",
+                teamClass: "team-mclaren",
+                base: "Woking, Reino Unido",
+                teamChief: "Andrea Stella",
+                chassis: "MCL39",
+                powerUnit: "Mercedes",
+                firstEntry: 1966,
+                championships: 8,
+                wins: 185,
+                description: "Equipe histórica em ascensão, com carro competitivo para 2025.",
+                carImage: "./images/equipes/mclaren.png",
+                drivers: ["Lando Norris", "Oscar Piastri"]
+            },
+            {
+                id: 5,
+                name: "Aston Martin Aramco",
+                teamClass: "team-astonmartin",
+                base: "Silverstone, Reino Unido",
+                teamChief: "Mike Krack",
+                chassis: "AMR25",
+                powerUnit: "Mercedes",
+                firstEntry: 2021,
+                championships: 0,
+                wins: 0,
+                description: "Equipe em crescimento, investindo pesado para se tornar competitiva.",
+                carImage: "./images/equipes/aston.png",
+                drivers: ["Fernando Alonso", "Lance Stroll"]
+            },
+            {
+                id: 6,
+                name: "Alpine",
+                teamClass: "team-alpine",
+                base: "Enstone, Reino Unido",
+                teamChief: "Bruno Famin",
+                chassis: "A525",
+                powerUnit: "Renault",
+                firstEntry: 2021,
+                championships: 0,
+                wins: 2,
+                description: "Equipe francesa focada em desenvolvimento e performance consistente.",
+                carImage: "./images/equipes/alpine.png",
+                drivers: ["Pierre Gasly", "Franco Colapinto"]
+            },
+            {
+                id: 7,
+                name: "Williams Racing",
+                teamClass: "team-williams",
+                base: "Grove, Reino Unido",
+                teamChief: "James Vowles",
+                chassis: "FW47",
+                powerUnit: "Mercedes",
+                firstEntry: 1977,
+                championships: 9,
+                wins: 114,
+                description: "Equipe lendária em reconstrução, mostrando progresso constante.",
+                carImage: "./images/equipes/williams.png",
+                drivers: ["Alexander Albon", "Carlos Sainz"]
+            },
+            {
+                id: 8,
+                name: "Stake F1 Team Kick Sauber",
+                teamClass: "team-sauber",
+                base: "Hinwil, Suíça",
+                teamChief: "Alessandro Alunni Bravi",
+                chassis: "C45",
+                powerUnit: "Ferrari",
+                firstEntry: 1950,
+                championships: 2,
+                wins: 10,
+                description: "Equipe em transição antes de se tornar Audi em 2026.",
+                carImage: "./images/equipes/sauber.png",
+                drivers: ["Nico Hülkenberg", "Gabriel Bortoleto"]
+            },
+            {
+                id: 9,
+                name: "Haas F1 Team",
+                teamClass: "team-haas",
+                base: "Kannapolis, EUA",
+                teamChief: "Ayao Komatsu",
+                chassis: "VF-25",
+                powerUnit: "Ferrari",
+                firstEntry: 2016,
+                championships: 0,
+                wins: 0,
+                description: "Equipe americana focada em desenvolvimento consistente e pontos no campeonato.",
+                carImage: "./images/equipes/haas.png",
+                drivers: ["Esteban Ocon", "Oliver Bearman"]
+            },
+            {
+                id: 10,
+                name: "Visa Cash App RB",
+                teamClass: "team-alphatauri",
+                base: "Faenza, Itália",
+                teamChief: "Laurent Mekies",
+                chassis: "VCARB 01",
+                powerUnit: "Honda RBPT",
+                firstEntry: 2006,
+                championships: 0,
+                wins: 1,
+                description: "Equipe júnior da Red Bull, renomeada e com nova identidade para 2025.",
+                carImage: "./images/equipes/racingbulls.png",
+                drivers: ["Liam Lawson", "Isaac Hadjar"]
+            }
+        ];
+
+        // Navegação entre páginas
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                // Atualizar navegação ativa
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+
+                // Mostrar página correspondente
+                const pageId = this.getAttribute('data-page');
+                document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+                document.getElementById(pageId).classList.add('active');
+
+                // Carregar dados se necessário
+                if (pageId === 'drivers') {
+                    loadDrivers();
+                } else if (pageId === 'teams') {
+                    loadTeams();
+                }
+            });
+        });
+
+        // Cards da página inicial
+        document.querySelectorAll('.card[data-page]').forEach(card => {
+            card.addEventListener('click', function () {
+                const pageId = this.getAttribute('data-page');
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                document.querySelector(`.nav-link[data-page="${pageId}"]`).classList.add('active');
+
+                document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+                document.getElementById(pageId).classList.add('active');
+
+                if (pageId === 'drivers') {
+                    loadDrivers();
+                } else if (pageId === 'teams') {
+                    loadTeams();
+                }
+            });
+        });
+
+        // Carregar pilotos
+        function loadDrivers() {
+            const container = document.getElementById('drivers-container');
+            container.innerHTML = '';
+
+            driversData.forEach(driver => {
+                const card = document.createElement('div');
+                card.className = `card ${driver.teamColor}`;
+                card.innerHTML = `
+                    <div class="card-img">
+                        <!-- ADICIONE AQUI A FOTO DO PILOTO -->
+                        <img src="${driver.driverImage}" alt="${driver.name}" onerror="this.style.display='none'; this.parentNode.innerHTML='${driver.number}';">
+                    </div>
+                    <div class="card-content">
+                        <h3>${driver.name}</h3>
+                        <p>${driver.team}</p>
+                        <div class="card-meta">
+                            <span>${driver.nationality}</span>
+                            <span>Ver detalhes →</span>
+                        </div>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => showDriverDetails(driver));
+                container.appendChild(card);
+            });
+        }
+
+        // Mostrar detalhes do piloto
+        function showDriverDetails(driver) {
+            const container = document.getElementById('driver-details');
+            container.style.display = 'block';
+
+            container.innerHTML = `
+                <div class="details-header">
+                    <div class="details-img">
+                        <!-- ADICIONE AQUI UMA FOTO MAIOR DO PILOTO -->
+                        <img src="${driver.driverImage}" alt="${driver.name}" onerror="this.style.display='none'; this.parentNode.innerHTML='${driver.number}';">
+                    </div>
+                    <div class="details-info">
+                        <h2>${driver.name}</h2>
+                        <p><strong>Equipe:</strong> ${driver.team}</p>
+                        <p><strong>Nacionalidade:</strong> ${driver.nationality}</p>
+                        <p><strong>Número:</strong> ${driver.number}</p>
+                        <p>${driver.description}</p>
+                    </div>
+                </div>
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-value">${driver.podiums}</div>
+                        <div class="stat-label">Pódios</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${driver.wins}</div>
+                        <div class="stat-label">Vitórias</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${driver.championships}</div>
+                        <div class="stat-label">Títulos</div>
+                    </div>
+                </div>
+            `;
+
+            // Scroll para os detalhes
+            container.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Carregar equipes
+        function loadTeams() {
+            const container = document.getElementById('teams-container');
+            container.innerHTML = '';
+
+            teamsData.forEach(team => {
+                const card = document.createElement('div');
+                card.className = `card ${team.teamClass}`;
+                card.innerHTML = `
+                    <div class="card-img">
+                        <!-- ADICIONE AQUI A FOTO DO CARRO DA EQUIPE -->
+                        <img src="${team.carImage}" alt="${team.name}" onerror="this.style.display='none'; this.parentNode.innerHTML='🏎️';">
+                    </div>
+                    <div class="card-content">
+                        <h3>${team.name}</h3>
+                        <p>${team.base}</p>
+                        <div class="card-meta">
+                            <span>${team.teamChief}</span>
+                            <span>Ver detalhes →</span>
+                        </div>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => showTeamDetails(team));
+                container.appendChild(card);
+            });
+        }
+
+        // Mostrar detalhes da equipe
+        function showTeamDetails(team) {
+            const container = document.getElementById('team-details');
+            container.style.display = 'block';
+
+            container.innerHTML = `
+                <div class="details-header">
+                    <div class="details-img">
+                        <!-- ADICIONE AQUI UMA FOTO MAIOR DO CARRO -->
+                        <img src="${team.carImage}" alt="${team.name}" onerror="this.style.display='none'; this.parentNode.innerHTML='🏎️';">
+                    </div>
+                    <div class="details-info">
+                        <h2>${team.name}</h2>
+                        <p><strong>Base:</strong> ${team.base}</p>
+                        <p><strong>Chefe da Equipe:</strong> ${team.teamChief}</p>
+                        <p><strong>Chassis:</strong> ${team.chassis}</p>
+                        <p><strong>Unidade de Potência:</strong> ${team.powerUnit}</p>
+                        <p><strong>Primeira Temporada:</strong> ${team.firstEntry}</p>
+                        <p><strong>Pilotos:</strong> ${team.drivers.join(', ')}</p>
+                        <p>${team.description}</p>
+                    </div>
+                </div>
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-value">${team.championships}</div>
+                        <div class="stat-label">Títulos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${team.wins}</div>
+                        <div class="stat-label">Vitórias</div>
+                    </div>
+                </div>
+            `;
+
+            // Scroll para os detalhes
+            container.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Inicializar a página
+        document.addEventListener('DOMContentLoaded', () => {
+            // Nada a carregar inicialmente pois a página inicial já está ativa
+        });
+    </script>
+</body>
+
+</html>
